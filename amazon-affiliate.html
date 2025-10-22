@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fashionables - Trendy Fashion Picks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #fff8e1;
+      --header-bg: linear-gradient(135deg, #494ce3, #a77eff);
+      --text-color: #333;
+      --card-bg: #fff;
+      --card-shadow: rgba(0,0,0,0.15);
+      --btn-gradient: linear-gradient(135deg, #cfa0ff, #a77eff);
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #1a1a1a;
+      --header-bg: linear-gradient(135deg, #ff6f61, #ff3b2e);
+      --text-color: #f5f5f5;
+      --card-bg: #2c2c2c;
+      --card-shadow: rgba(0,0,0,0.5);
+      --btn-gradient: linear-gradient(135deg, #ff6f61, #ff3b2e);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: var(--bg-color);
+      color: var(--text-color);
+      scroll-behavior: smooth;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--header-bg);
+      background-size: 400% 400%;
+      color: white;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      color: #fdfd03;
+      opacity: 0;
+      transform: translateY(-20px);
+      animation: fadeIn 1s forwards;
+    }
+
+    header p {
+      font-size: 1.1em;
+      font-weight: 300;
+      background: linear-gradient(135deg, #e2c5ff, #b18fff, #d4aaff, #b18fff);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0;
+      transform: translateY(-20px);
+      animation: fadeIn 1s 0.5s forwards, textGradientShift 15s ease infinite;
+    }
+
+    @keyframes textGradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      padding: 8px 18px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255,255,255,0.4);
+    }
+
+    /* ✅ Updated Carousel Section */
+    .carousel {
+      max-width: 1000px;
+      margin: 30px auto;
+      overflow: hidden;
+      border-radius: 15px;
+      position: relative;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .carousel-item {
+      min-width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .carousel img {
+      width: 80%;
+      max-width: 600px;
+      height: auto;
+      border-radius: 15px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .carousel img:hover {
+      transform: scale(1.03);
+    }
+
+    .carousel-buttons {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+    }
+
+    .carousel-buttons button {
+      background: rgba(255,255,255,0.7);
+      border: none;
+      padding: 8px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2em;
+      transition: background 0.3s;
+    }
+
+    .carousel-buttons button:hover {
+      background: rgba(255,255,255,1);
+    }
+
+    @media (max-width: 768px) {
+      .carousel img {
+        width: 90%;
+        max-width: 90%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .carousel img {
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+
+    /* Products Section */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .product {
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 6px 20px var(--card-shadow);
+      overflow: hidden;
+      position: relative;
+      transform: translateY(40px);
+      opacity: 0;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    .product.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .product:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 10px 25px var(--card-shadow);
+    }
+
+    .product img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .product:hover img {
+      transform: scale(1.05);
+    }
+
+    .product-content {
+      padding: 18px;
+      text-align: center;
+    }
+
+    .product h3 {
+      font-size: 1.3em;
+      color: var(--text-color);
+      margin-bottom: 8px;
+    }
+
+    .product p {
+      color: #777;
+      font-size: 0.9em;
+      margin-bottom: 12px;
+      height: 42px;
+      overflow: hidden;
+    }
+
+    .price {
+      color: #b8860b;
+      font-weight: bold;
+      font-size: 1.1em;
+      margin-bottom: 12px;
+    }
+
+    .buy-btn {
+      background: var(--btn-gradient);
+      border: none;
+      color: white;
+      font-size: 1em;
+      padding: 10px 22px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .buy-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #ff5252;
+      color: white;
+      font-size: 0.75em;
+      padding: 4px 8px;
+      border-radius: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+      font-size: 0.9em;
+      margin-top: 40px;
+    }
+
+    #backToTop {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: var(--btn-gradient);
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 50%;
+      font-size: 1.3em;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 1000;
+    }
+
+    #backToTop.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    #backToTop:hover {
+      transform: translateY(-5px);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <button class="theme-toggle" id="themeToggle">Dark Mode</button>
+    <h1>Fashionables</h1>
+    <p>Your Destination for Trendy & Stylish Fashion Finds ✨</p>
+  </header>
+
+  <section class="carousel">
+    <div class="carousel-track">
+      <div class="carousel-item"><img src="https://m.media-amazon.com/images/I/71+dHGqDzTL._SX569_.jpg" alt="Featured 1"></div>
+      <div class="carousel-item"><img src="https://m.media-amazon.com/images/I/61Qi+0kxmJL._SY879_.jpg" alt="Featured 2"></div>
+      <div class="carousel-item"><img src="https://m.media-amazon.com/images/I/61CBThmR3SL._SY741_.jpg" alt="Featured 3"></div>
+    </div>
+    <div class="carousel-buttons">
+      <button id="prev">&#10094;</button>
+      <button id="next">&#10095;</button>
+    </div>
+  </section>
+
+  <section class="product-grid">
+    <div class="product"><div class="badge">Hot</div>
+      <img src="https://m.media-amazon.com/images/I/71+dHGqDzTL._SX569_.jpg" alt="LOOKMARK Dress">
+      <div class="product-content">
+        <h3>LOOKMARK</h3>
+        <p>Women's Cotton Straight Fit Chikankari Long Kurti Gown</p>
+        <div class="price">RS.799</div>
+        <a href="#" target="_blank" class="buy-btn">Buy Now</a>
+      </div>
+    </div>
+
+    <div class="product"><div class="badge">New</div>
+      <img src="https://m.media-amazon.com/images/I/61Qi+0kxmJL._SY879_.jpg" alt="FABNEX Dress">
+      <div class="product-content">
+        <h3>FABNEX</h3>
+        <p>Stylish One Piece Long Maxi Dress for Women.</p>
+        <div class="price">RS.669</div>
+        <a href="https://amzn.to/4709WT0" target="_blank" class="buy-btn">Buy Now</a>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="https://m.media-amazon.com/images/I/61CBThmR3SL._SY741_.jpg" alt="GRECIILOOKS Dress">
+      <div class="product-content">
+        <h3>GRECIILOOKS</h3>
+        <p>One Piece Maxi Bodycon Dresses Midi Dress For Women.</p>
+        <div class="price">RS.499</div>
+        <a href="https://amzn.to/3L22ePx" target="_blank" class="buy-btn">Buy Now</a>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="https://m.media-amazon.com/images/I/71QvcPfqGaL._SY879_.jpg" alt="GUFRINA Dress">
+      <div class="product-content">
+        <h3>GUFRINA</h3>
+        <p>Women's Short Sleeve Collar Neck Dress - Geometric Print Button-Down Mini Dress.</p>
+        <div class="price">RS.499</div>
+        <a href="https://amzn.to/4qqJIRm" target="_blank" class="buy-btn">Buy Now</a>
+      </div>
+    </div>
+  </section>
+
+  <button id="backToTop">&#8679;</button>
+
+  <footer>
+    © 2025 Fashionables | Powered by Amazon Affiliate Program  
+  </footer>
+
+  <script>
+    // Dark/Light Mode Toggle
+    const toggle = document.getElementById('themeToggle');
+    toggle.addEventListener('click', () => {
+      if(document.documentElement.getAttribute('data-theme') === 'dark'){
+        document.documentElement.setAttribute('data-theme', 'light');
+        toggle.textContent = 'Dark Mode';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        toggle.textContent = 'Light Mode';
+      }
+    });
+
+    // Carousel
+    const track = document.querySelector('.carousel-track');
+    const items = document.querySelectorAll('.carousel-item');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    let index = 0;
+    function updateCarousel() { track.style.transform = `translateX(-${index * 100}%)`; }
+    nextBtn.addEventListener('click', () => { index = (index + 1) % items.length; updateCarousel(); });
+    prevBtn.addEventListener('click', () => { index = (index - 1 + items.length) % items.length; updateCarousel(); });
+    setInterval(() => { index = (index + 1) % items.length; updateCarousel(); }, 5000);
+
+    // Scroll Animation
+    const products = document.querySelectorAll('.product');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+    products.forEach(product => observer.observe(product));
+
+    // Back to Top
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if(window.scrollY > 300) {
+        backToTop.classList.add('show');
+      } else {
+        backToTop.classList.remove('show');
+      }
+    });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
